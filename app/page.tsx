@@ -1,46 +1,16 @@
-import Image from 'next/image';
+import { ArrowIcon } from '../components/ArrowIcon';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
-import { PageSpotlight } from '../components/PageSpotlight';
-import { Reveal } from '../components/Reveal';
-import { Spotlight } from '../components/Spotlight';
+import { SiteFooter } from '../components/SiteFooter';
+import { contactEmail, inquiryLink, modernization, rescue } from './services/content';
 
 const projects = [
-  {
-    id: '01',
-    label: 'AI / Platform',
-    title: 'AI Content Automation Platform',
-    meta: 'Python · OpenAI APIs · React · Next.js · Supabase',
-    summary: 'Architected an AI-driven content generation platform with retrieval workflows, vector stores, prompt orchestration, and evaluation loops.'
-  },
-  {
-    id: '02',
-    label: 'Architecture',
-    title: 'Global Multi-Brand Platform Architecture',
-    meta: 'WordPress · Gutenberg · PHP · Platform Design',
-    summary: 'Designed scalable domain and platform architecture for multi-market launches while reducing operational and SEO configuration complexity.'
-  },
-  {
-    id: '03',
-    label: 'Analytics',
-    title: 'Snowplow Analytics Standardization',
-    meta: 'Snowplow · Event Instrumentation · Observability',
-    summary: 'Led platform-wide tracking standardization, replacing fragmented instrumentation with a unified, scalable analytics foundation.'
-  },
-  {
-    id: '04',
-    label: 'Engineering',
-    title: 'Affiliate Platform & Developer Tooling',
-    meta: 'Go · Vue.js · CI/CD · Automation',
-    summary: 'Built affiliate growth mechanics, commission logic, visual regression tooling, and automation that improved release safety.'
-  }
-];
-
-const stack = [
-  ['Languages', 'Python', 'Java / Spring Boot', 'Go', 'PHP', 'TypeScript', 'SQL'],
-  ['Backend & Platform', 'Distributed Systems', 'Microservices', 'REST APIs', 'Docker', 'Kubernetes', 'AWS'],
-  ['AI / Automation', 'Lovable', 'Supabase', 'LLM Apps', 'OpenAI APIs', 'RAG', 'MCP', 'Evaluation'],
-  ['Frontend & CMS', 'React', 'Next.js', 'Vue.js', 'WordPress / Gutenberg', 'Drupal', 'Playwright', 'Cloudflare', 'DNS']
+  { label: 'AI / Delivery', title: 'AI-assisted engineering workflows', meta: 'Agent harnesses · MCP · Automated testing', summary: 'Reduced delivery time for large engineering tasks from about 2–3 weeks to 2–3 days through structured specifications, agent workflows and repeatable validation.' },
+  { label: 'Modernisation', title: 'Enterprise web platform modernisation', meta: 'Drupal · CMS architecture · Legacy migration', summary: 'Simplified shared brand management across 19 sites, reducing large changes and rebrands from about one month to 1–2 days. Migrated legacy-hosted components to a modern Drupal estate.' },
+  { label: 'AI / Platform', title: 'AI content automation', meta: 'Python · OpenAI · React · Supabase', summary: 'Architected a production content platform with retrieval workflows, prompt orchestration and evaluation loops.' },
+  { label: 'Architecture', title: 'Multi-brand web architecture', meta: 'WordPress · Gutenberg · PHP · Platform design', summary: 'Designed shared domain and platform architecture to simplify international launches and SEO configuration.' },
+  { label: 'Analytics', title: 'Analytics standardisation', meta: 'Snowplow · Instrumentation · Observability', summary: 'Replaced fragmented instrumentation with a standardised analytics foundation across 12 brands.' },
+  { label: 'Engineering', title: 'Affiliate platform & developer tooling', meta: 'Go · Vue.js · CI/CD · Automation', summary: 'Built commission logic, visual regression tooling and automated workflows to improve release safety.' }
 ];
 
 const timeline = [
@@ -51,201 +21,145 @@ const timeline = [
   ['2015 — 2017', 'Software Developer', 'RareJob Philippines']
 ];
 
+const results = [
+  ['11+ years', 'Software engineering experience'],
+  ['2–3 days', 'Large-task delivery, down from 2 to 3 weeks'],
+  ['19 sites', 'Shared brand and web management'],
+  ['12 brands', 'Standardised analytics instrumentation']
+];
+
+const offerings = [
+  {
+    number: '01',
+    title: 'AI app rescue & launch readiness',
+    path: '/services/ai-app-rescue',
+    description: 'For founders and teams with AI-built applications that are almost ready. Identify the risky gaps, fix core flows, validate authentication and integrations, and make deployment maintainable.',
+    deliverables: ['Code and launch-readiness audit', 'Prioritised completion and remediation', 'Deployment, regression checks and handover'],
+    linkLabel: 'Explore AI app rescue'
+  },
+  {
+    number: '02',
+    title: 'Legacy web modernisation',
+    path: '/services/legacy-modernization',
+    description: 'For teams whose existing CMS, PHP web platform, integrations or infrastructure are becoming hard to maintain. Make a phased migration plan that protects critical workflows and retains what still works.',
+    deliverables: ['Dependency and infrastructure assessment', 'Upgrade and migration plan', 'Implementation, validation and handover'],
+    linkLabel: 'Explore modernisation'
+  }
+];
+
 export default function Page() {
   return (
-    <PageSpotlight>
-    <main className="min-h-screen bg-bg text-text">
-      <div className="grid-bg">
-        <SiteHeader />
-        <section className="mx-auto max-w-6xl px-5 pb-14 pt-9 sm:px-6 lg:pb-20 lg:pt-16">
-          <div className="grid gap-8 md:grid-cols-[1.3fr_0.7fr] md:items-center lg:gap-14">
+    <>
+      <SiteHeader />
+      <main id="main-content">
+        <section className="hero">
+          <div className="wrap hero-grid">
             <div>
-              <div className="flex items-center gap-3">
-                <Image src="/images/ian.png" alt="" height={48} width={48} className="h-12 w-12 rounded-full border border-line object-cover md:hidden" />
-                <div>
-                  <p className="text-sm font-semibold text-text">Ian Magtaas</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-muted">Independent engineering support</p>
-                </div>
+              <p className="eyebrow">Independent software engineering</p>
+              <h1 className="display">Ship the app.<br />Modernise <span className="hero-highlight">the system.</span></h1>
+              <p className="hero-copy">I finish AI-built applications and modernise the business-critical web platforms you already rely on, from assessment through handover.</p>
+              <div className="hero-actions">
+                <a className="button" href="#contact">Request an assessment <ArrowIcon /></a>
+                <a className="text-link" href="#work">Selected work</a>
               </div>
-              <h1 className="mt-6 text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-7xl">From almost working to <span className="text-accent">production-ready.</span></h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">I help founders and teams audit, finish and launch AI-built apps, or modernise legacy web systems that still need to run reliably.</p>
-              <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
-                <Link className="cta-primary rounded-full bg-accent px-5 py-3 text-sm font-semibold text-black transition hover:scale-[1.02]" href="/services/ai-app-rescue">Finish &amp; launch an AI app ↗</Link>
-                <Link className="rounded-full border border-line px-5 py-3 text-sm text-text transition hover:border-accent/50 hover:text-accent" href="/services/legacy-modernization">Modernise a legacy platform ↗</Link>
-              </div>
-              <Link href="#work" className="mt-5 inline-block text-sm text-muted underline underline-offset-4">Looking for my engineering portfolio? See my work.</Link>
             </div>
-            <div className="hidden w-full md:flex md:justify-end">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-[365px] overflow-hidden rounded-[2rem] border border-line bg-panel shadow-glow">
-                <Image src="/images/ian.png" alt="Ian Magtaas portrait" fill priority sizes="(max-width: 1024px) 40vw, 365px" className="object-cover object-center" />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-6 pb-6 pt-16">
-                  <p className="text-lg font-semibold text-white">Hands-on engineer &amp; technical lead</p>
-                  <p className="mt-1 text-sm text-white/80">Manila, Philippines · Remote collaboration</p>
-                </div>
-              </div>
+            <aside className="offer-index" aria-label="Service pathways">
+              <p className="offer-index-label">Two ways I can help</p>
+              <Link href="/services/ai-app-rescue">
+                <span className="offer-number">01</span>
+                <div><h3>Finish an AI-built app</h3><p>Audit what works, resolve the gaps, prepare for real users.</p></div>
+                <span className="arrow"><ArrowIcon /></span>
+              </Link>
+              <Link href="/services/legacy-modernization">
+                <span className="offer-number">02</span>
+                <div><h3>Modernise a legacy platform</h3><p>Upgrade fragile components without a rewrite by default.</p></div>
+                <span className="arrow"><ArrowIcon /></span>
+              </Link>
+            </aside>
+          </div>
+        </section>
+
+        <section className="proof-strip" aria-label="Selected professional results">
+          <div className="wrap">
+            <div className="proof-head"><p className="eyebrow">Selected professional work</p><p>Results from previous engineering roles.</p></div>
+            <div className="proof-grid">
+              {results.map(([value, caption]) => <div className="proof-item" key={value}><p className="proof-value">{value}</p><p className="proof-caption">{caption}</p></div>)}
             </div>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {[
-              ['11+ years', 'Software engineering'],
-              ['2–3 days', 'Large-task delivery, down from 2–3 weeks'],
-              ['19 sites', 'Shared brand management'],
-              ['12 brands', 'Standardised analytics']
-            ].map(([metric, caption]) => (
-              <div key={metric} className="rounded-2xl border border-line bg-panel/70 p-4 backdrop-blur sm:p-5">
-                <p className="text-xl font-semibold tracking-tight text-text sm:text-2xl">{metric}</p>
-                <p className="mt-1 text-xs leading-5 text-muted sm:text-sm">{caption}</p>
-              </div>
+        </section>
+
+        <section id="services" className="section anchor-section">
+          <div className="wrap">
+            <div className="section-header">
+              <div><p className="eyebrow">Two focused offers</p><h2 className="section-title">Technical services.</h2></div>
+              <p className="section-intro">One hands-on engineering partner for the difficult work between a promising prototype and a dependable system.</p>
+            </div>
+            {offerings.map(offer => (
+              <article className="offer-row" key={offer.number}>
+                <span className="offer-number">{offer.number}</span>
+                <div><h3>{offer.title}</h3><p>{offer.description}</p><Link href={offer.path} className="text-link">{offer.linkLabel} <ArrowIcon /></Link></div>
+                <div><p className="list-label">Typical scope</p><ul className="plain-list">{offer.deliverables.map(text => <li key={text}>{text}</li>)}</ul></div>
+              </article>
             ))}
           </div>
         </section>
-      </div>
 
-      <section id="services" className="scroll-mt-6">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-accent">Services</p>
-          <h2 className="mt-3 text-3xl font-semibold md:text-5xl">Which problem are you solving?</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <article className="flex flex-col rounded-3xl border border-accent/30 bg-panel p-6 md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">01 · AI app rescue</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">You built the prototype. Let’s get it ready for launch.</h3>
-              <p className="mt-4 flex-1 leading-7 text-muted">For Lovable, Supabase, React and Next.js apps with rough edges, broken integrations, security gaps or unfinished flows. Keep what works, identify risks, and agree on the work needed to ship.</p>
-              <ul className="mt-5 space-y-2 text-sm text-muted"><li>✓ Code and launch-readiness audit</li><li>✓ Priority fixes, permissions and core-flow tests</li><li>✓ Deployment and documented handover</li></ul>
-              <Link href="/services/ai-app-rescue" className="cta-primary mt-8 w-fit rounded-full bg-accent px-5 py-3 text-sm font-semibold text-black">Explore AI app rescue ↗</Link>
-            </article>
-            <article className="flex flex-col rounded-3xl border border-line bg-panel p-6 md:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">02 · Legacy modernisation</p>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">Modernise the platform your business depends on.</h3>
-              <p className="mt-4 flex-1 leading-7 text-muted">For Drupal, PHP and CMS estates, outdated integrations or fragile hosting and DNS setups. Map the dependencies, choose the right migration path, and validate critical journeys.</p>
-              <ul className="mt-5 space-y-2 text-sm text-muted"><li>✓ Dependency and infrastructure assessment</li><li>✓ Phased upgrade or migration plan</li><li>✓ Regression testing and handover</li></ul>
-              <Link href="/services/legacy-modernization" className="mt-8 w-fit rounded-full border border-line px-5 py-3 text-sm font-semibold text-text hover:border-accent/50">Explore modernisation ↗</Link>
-            </article>
+        <section className="section-tight process-band">
+          <div className="wrap">
+            <div className="section-header">
+              <div><p className="eyebrow">How I work</p><h2 className="section-title">Audit before implementation.</h2></div>
+              <p className="section-intro">Understand the existing system before making changes. Agree on a scope and clear acceptance criteria, then implement.</p>
+            </div>
+            <div className="process-grid">
+              {[
+                ['01', 'Assess', 'Review the system, critical user journeys and operational risks. Identify the work worth doing.'],
+                ['02', 'Agree & execute', 'Agree on priorities and scope, then deliver fixes or migration work with repeatable validation.'],
+                ['03', 'Hand over & maintain', 'Document releases and ownership. Optional ongoing engineering care can be scoped separately.']
+              ].map(([n, title, desc]) => <div className="process-step" key={n}><span className="offer-number">{n}</span><h3>{title}</h3><p>{desc}</p></div>)}
+            </div>
           </div>
-          <div className="mt-6 rounded-2xl border border-line bg-panel/50 p-5 text-sm leading-7 text-muted">
-            <strong className="text-text">Audit first, implementation second.</strong> I assess the existing system before we agree on fixes or a migration scope. The aim is to make the next decision clear, not sell you a rewrite by default.
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="work">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <Reveal className="flex items-end justify-between gap-6 border-b border-line pb-6">
+        <section id="work" className="section anchor-section">
+          <div className="wrap">
+            <div className="section-header">
+              <div><p className="eyebrow">Selected professional work</p><h2 className="section-title">Selected outcomes.</h2></div>
+              <p className="section-intro">Architecture, production AI systems and platform work from previous engineering roles.</p>
+            </div>
+            <div className="work-list">
+              {projects.map(project => <article className="work-row" key={project.title}><p className="work-label">{project.label}</p><div><h3>{project.title}</h3><p className="work-meta">{project.meta}</p></div><p>{project.summary}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section-tight rule-section anchor-section">
+          <div className="wrap about-grid">
             <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-muted">Work</p>
-              <h2 className="mt-3 text-3xl font-semibold md:text-5xl">Selected engineering work.</h2>
+              <p className="eyebrow">About Ian</p>
+              <h2 className="section-title">An engineer who<br />stays close to the code.</h2>
+              <p className="about-prose">I’m a Principal Web Developer and former engineering lead with more than 11 years of experience. My background spans architecture, enterprise web platforms, applied AI, security and cloud delivery. I work directly with technical and business stakeholders, from discovery through implementation.</p>
+              <p className="tool-line"><strong>Technical areas</strong>Lovable, Supabase, React, Next.js, PHP, Drupal, WordPress, Go, Python, APIs, Docker, Kubernetes, AWS, Cloudflare and DNS.</p>
+              <a className="text-link" style={{ marginTop: 22 }} href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer">Professional profile on LinkedIn <ArrowIcon /></a>
             </div>
-            <p className="hidden max-w-md text-sm text-muted md:block">Production systems spanning AI automation, acquisition platforms, analytics instrumentation, and developer tooling.</p>
-          </Reveal>
-          <div className="mt-8 grid gap-4">
-            {projects.map((project, index) => (
-              <Reveal key={project.id} delay={index * 80}>
-              <Spotlight className="rounded-3xl">
-              <article className="group rounded-3xl border border-line bg-panel/90 p-6 shadow-glow backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-accent/30">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.25em] text-muted">{project.id} · {project.label}</p>
-                    <h3 className="mt-2 text-2xl font-medium transition group-hover:text-accent">{project.title}</h3>
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{project.summary}</p>
-                  </div>
-                  <p className="text-sm text-muted">{project.meta}</p>
-                </div>
-              </article>
-              </Spotlight>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="stack" className="section-grid">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <Reveal className="">
-            <p className="text-sm uppercase tracking-[0.3em] text-muted">Stack</p>
-            <div className="mt-3 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <h2 className="text-3xl font-semibold md:text-5xl">Tools I’ve built with.</h2>
-              <p className="max-w-md text-sm leading-6 text-muted">Not a wishlist — the stack behind shipped systems, platforms, and automation.</p>
-            </div>
-          </Reveal>
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {stack.map(([category, ...items], index) => (
-                <Reveal key={category} delay={index * 80}>
-                  <Spotlight className="rounded-3xl h-full">
-                  <div className="h-full rounded-3xl border border-line bg-panel/90 p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-accent/30">
-                    <p className="text-xs uppercase tracking-[0.25em] text-muted">{category}</p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {items.map((item) => <span key={item} className="rounded-full border border-line px-3 py-1 text-sm text-muted">{item}</span>)}
-                    </div>
-                  </div>
-                  </Spotlight>
-                </Reveal>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-            <Reveal>
-              <Spotlight className="rounded-3xl h-full">
-              <div className="h-full rounded-3xl border border-line bg-panel/90 p-6 backdrop-blur md:p-10">
-                <p className="text-sm uppercase tracking-[0.3em] text-muted">About</p>
-                <h2 className="mt-3 text-3xl font-semibold">Hands-on engineering, from discovery to delivery.</h2>
-                <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">Principal Web Developer and software architect with more than 11 years of hands-on experience. I work across full-stack engineering, platform architecture, applied AI, security and cloud delivery, partnering with engineers and business stakeholders from discovery through implementation.</p>
-              </div>
-              </Spotlight>
-            </Reveal>
-            <Reveal delay={120}>
-              <Spotlight className="rounded-3xl h-full">
-              <div className="h-full rounded-3xl border border-line bg-panel/90 p-6 backdrop-blur md:p-8">
-                <p className="text-sm uppercase tracking-[0.3em] text-muted">Timeline</p>
-                <div className="mt-5 space-y-5">
-                  {timeline.map(([period, role, company]) => (
-                    <div key={`${period}-${role}`} className="border-l border-line pl-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-muted">{period}</p>
-                      <p className="mt-1 font-medium">{role}</p>
-                      <p className="text-sm text-muted">{company}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              </Spotlight>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="section-grid">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <Reveal>
-          <Spotlight className="rounded-3xl">
-          <div className="flex flex-col gap-6 rounded-3xl border border-line bg-panel/90 p-6 backdrop-blur md:flex-row md:items-end md:justify-between md:p-10">
             <div>
-              <p className="text-sm uppercase tracking-[0.3em] text-muted">Contact</p>
-              <h2 className="mt-3 text-3xl font-semibold md:text-5xl">Have a project or an engineering opportunity?</h2>
-              <p className="mt-4 text-muted">Manila, Philippines · Open to remote collaboration</p>
-              <p className="mt-3 text-sm leading-6 text-muted">For a project, select the relevant service above. For recruitment or general enquiries, email <a href="mailto:ianzro@live.com" className="underline">ianzro@live.com</a> or connect on LinkedIn.</p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a className="cta-primary w-fit rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black transition hover:scale-[1.02]" href="mailto:ianzro@live.com?subject=Engineering%20enquiry">Email Ian ↗</a>
-              <a
-                className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-5 py-3 text-sm text-text transition hover:border-accent/50 hover:text-accent"
-                href="https://www.linkedin.com/in/ianzro/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
-                  <path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3A1.97 1.97 0 0 0 3.28 4.97c0 1.08.88 1.94 1.95 1.94h.02a1.95 1.95 0 1 0 0-3.9ZM20 12.88c0-3.45-1.84-5.05-4.3-5.05-1.98 0-2.87 1.09-3.37 1.85V8.5H8.95c.04.78 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.67.12-.91.27-.67.88-1.36 1.9-1.36 1.34 0 1.88 1.02 1.88 2.52V20H20v-7.12Z" />
-                </svg>
-                <span>LinkedIn</span>
-              </a>
+              <p className="eyebrow">Career history</p>
+              <ol className="timeline">{timeline.map(([period, role, company]) => <li key={period}><span>{period}</span><div><strong>{role}</strong><span>{company}</span></div></li>)}</ol>
             </div>
           </div>
-          </Spotlight>
-          </Reveal>
-        </div>
-      </section>
-    </main>
-    </PageSpotlight>
+        </section>
+
+        <section id="contact" className="dark-section anchor-section">
+          <div className="wrap contact-grid">
+            <div><p className="eyebrow">Start here</p><h2 className="section-title">Let’s assess your project.</h2><p className="section-intro">Tell me what exists today and where you’re stuck. Choose your project type to open a short, prefilled email enquiry.</p></div>
+            <div className="contact-actions">
+              <a href={inquiryLink(rescue)}>AI app assessment <span className="arrow"><ArrowIcon /></span></a>
+              <a href={inquiryLink(modernization)}>Legacy platform assessment <span className="arrow"><ArrowIcon /></span></a>
+              <a href={`mailto:${contactEmail}`}>Other or recruiter enquiry <span className="arrow"><ArrowIcon /></span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -20,11 +20,11 @@ export const rescue: Offer = {
   tag: 'AI app rescue & launch readiness',
   title: 'Finish and launch the app you already built.',
   subtitle: 'Your prototype works. Let’s make it ready for real users.',
-  description: 'I audit, fix and finish AI-built applications, including Lovable, React, Next.js and Supabase projects. Start with an engineering review and a practical plan, then tackle the highest-risk gaps without rebuilding working code for its own sake.',
+  description: 'I audit and finish AI-built apps on Lovable, React, Next.js and Supabase. We identify the highest-risk gaps, then agree on a launch-ready scope without rebuilding what works.',
   fit: [
-    'You have a working AI-built prototype, but core user journeys are broken or inconsistent.',
-    'Authentication, data permissions, API integrations or deployment are blocking launch.',
-    'You want a technical owner to assess the code and get it ready for handover.'
+    'Your prototype works, but key user journeys are incomplete or inconsistent.',
+    'Auth, data permissions, integrations or deployment block launch.',
+    'You need a technical owner to plan fixes and hand over maintainable code.'
   ],
   deliverables: [
     { title: 'Launch-readiness audit', text: 'A prioritised findings register covering architecture, core flows, integrations, auth and data permissions, dependencies, and deployment.' },
@@ -50,11 +50,11 @@ export const modernization: Offer = {
   tag: 'Legacy web modernisation',
   title: 'Modernise the system your business relies on.',
   subtitle: 'Keep the parts that work. Replace the parts that hold you back.',
-  description: 'I help teams modernise Drupal, PHP, CMS and web-platform components, integrations, hosting and DNS. Start with a dependency and risk assessment, then plan a phased migration that preserves critical business journeys.',
+  description: 'I modernise Drupal, PHP and CMS platforms, integrations, hosting and DNS. We assess dependencies and risks, then agree on a phased migration that protects critical workflows.',
   fit: [
-    'Your CMS or PHP application depends on outdated components or infrastructure.',
-    'Releases are slow, upgrades are risky, or deployment relies on fragile manual steps.',
-    'You need to migrate an integration, web estate or hosting setup and keep existing services working.'
+    'Your CMS or PHP application depends on outdated components or hosting.',
+    'Releases are slow, upgrades risky, or deployment depends on manual steps.',
+    'You need to migrate a component, web estate or hosting setup without disruption.'
   ],
   deliverables: [
     { title: 'Modernisation assessment', text: 'Inventory of components and dependencies, upgrade blockers, operational risks and practical migration options.' },

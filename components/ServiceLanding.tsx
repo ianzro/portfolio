@@ -1,85 +1,74 @@
+import { ArrowIcon } from './ArrowIcon';
 import Link from 'next/link';
 import { contactEmail, inquiryLink, type Offer } from '../app/services/content';
 import { SiteHeader } from './SiteHeader';
+import { SiteFooter } from './SiteFooter';
 
 export function ServiceLanding({ offer }: { offer: Offer }) {
   return (
-    <main className="min-h-screen bg-bg text-text">
-      <div className="grid-bg">
-        <SiteHeader />
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-6 md:pb-20 md:pt-20">
-          <Link href="/#services" className="text-sm text-muted">← All services</Link>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-accent">{offer.tag}</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">{offer.title}</h1>
-          <p className="mt-5 max-w-2xl text-xl text-text md:text-2xl">{offer.subtitle}</p>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{offer.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={inquiryLink(offer)} className="cta-primary rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Request an assessment ↗</a>
-            <a href="#checklist" className="rounded-full border border-line px-6 py-3 text-sm text-text hover:border-accent/50">Free readiness checklist</a>
+    <>
+      <SiteHeader assessmentHref="#assessment" />
+      <main id="main-content">
+        <section className="service-hero">
+          <div className="wrap">
+            <Link href="/#services" className="breadcrumb">← All services</Link>
+            <div className="service-hero-grid">
+              <div>
+                <p className="eyebrow">{offer.tag}</p>
+                <h1 className="display">{offer.title}</h1>
+                <p className="service-hero-copy">{offer.description}</p>
+                <div className="hero-actions">
+                  <a href={inquiryLink(offer)} className="button">Request an assessment <ArrowIcon /></a>
+                  <a href="#checklist" className="text-link">Free readiness checklist</a>
+                </div>
+                <p className="email-note">Opens a prefilled email for you to review and send.</p>
+              </div>
+              <aside className="fit-panel">
+                <h2>Good fit if</h2>
+                <ul>{offer.fit.map(item => <li key={item}>{item}</li>)}</ul>
+              </aside>
+            </div>
           </div>
-          <p className="mt-3 text-xs text-muted">Opens a prefilled email so you can review and send it.</p>
         </section>
-      </div>
-
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted">Who it’s for</p>
-            <h2 className="mt-3 text-3xl font-semibold">Does this sound like your project?</h2>
-            <ul className="mt-6 space-y-4 text-muted">
-              {offer.fit.map(item => <li key={item} className="flex gap-3"><span aria-hidden="true" className="text-accent">✓</span><span>{item}</span></li>)}
-            </ul>
+        <section className="service-proof">
+          <div className="wrap service-proof-grid">
+            <div><p className="eyebrow">Selected professional work</p><p className="proof-value"><span className="metric-part">{offer.proof.metric.split(" → ")[0]}</span><span className="metric-part metric-after"><ArrowIcon diagonal={false} />{offer.proof.metric.split(" → ")[1]}</span></p></div>
+            <div className="service-proof-copy"><p>{offer.proof.text} Result from earlier professional work, not a service guarantee.</p><Link href="/#work" className="text-link">See selected work <ArrowIcon /></Link></div>
           </div>
-          <aside className="rounded-3xl border border-accent/30 bg-panel p-6 md:p-8">
-            <p className="text-xs uppercase tracking-[0.25em] text-muted">Relevant experience</p>
-            <p className="mt-5 text-3xl font-semibold tracking-tight text-accent md:text-4xl">{offer.proof.metric}</p>
-            <p className="mt-4 leading-7 text-muted">{offer.proof.text}</p>
-            <Link href="/#work" className="mt-6 inline-block text-sm font-semibold text-text underline decoration-accent/50 underline-offset-4">See selected engineering work</Link>
-          </aside>
-        </div>
-      </section>
-      <section className="section-grid">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-muted">What you get</p>
-          <h2 className="mt-3 text-3xl font-semibold md:text-4xl">Start with an audit. Agree on a scope.</h2>
-          <p className="mt-4 max-w-3xl leading-7 text-muted">I review the existing setup before recommending implementation. You get a clear picture of what needs fixing or migrating, what can stay, and what the next engagement should cover.</p>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {offer.deliverables.map((item, index) => (
-              <article key={item.title} className="rounded-3xl border border-line bg-panel/90 p-6">
-                <p className="text-sm font-semibold text-accent">0{index + 1}</p>
-                <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{item.text}</p>
-              </article>
-            ))}
+        </section>
+        <section className="section">
+          <div className="wrap delivery-grid">
+            <div>
+              <p className="eyebrow">Scope &amp; deliverables</p>
+              <h2 className="section-title">Audit first.<br />Implement with clarity.</h2>
+              <p className="section-intro">An assessment establishes what needs fixing, what can stay, and the most practical scope for the next engagement.</p>
+              <p className="scope-note">A code and configuration review is not a formal security certification.</p>
+            </div>
+            <div>
+              <div className="deliverable-list">
+                {offer.deliverables.map((item, index) => <article className="deliverable" key={item.title}><span className="offer-number">0{index + 1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}
+              </div>
+              <div className="maintenance"><h3>Need ongoing engineering care?</h3><p>After handover, we can agree on a separate scope for maintenance, dependency updates, regression checks and small improvements. Availability and response expectations are agreed in advance, not a 24/7 support commitment.</p></div>
+            </div>
           </div>
-          <div className="mt-6 rounded-2xl border border-line bg-panel/70 p-5"><h3 className="font-semibold">Need ongoing engineering care?</h3><p className="mt-2 text-sm leading-6 text-muted">After handover, we can agree on a separate scope for maintenance, dependency updates, regression checks and small improvements. Availability and response expectations are agreed in advance, not a 24/7 support commitment.</p></div>
-          <p className="mt-5 text-sm leading-6 text-muted">Findings and fixes depend on the agreed scope; a code and configuration review is not a formal security certification.</p>
-        </div>
-      </section>
-      <section id="checklist" className="scroll-mt-6 mx-auto max-w-6xl px-5 py-14 sm:px-6 md:py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-accent">Free resource · No email required</p>
-        <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{offer.checklistTitle}</h2>
-        <p className="mt-4 max-w-3xl leading-7 text-muted">Use these questions to assess your own setup. If a few answers are uncertain, an audit is a useful place to start.</p>
-        <ol className="mt-8 grid gap-3 md:grid-cols-2">
-          {offer.checklist.map(item => (
-            <li key={item.title} className="rounded-2xl border border-line bg-panel/70 p-5">
-              <h3 className="font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">{item.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <section className="section-grid">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6">
-          <div className="rounded-3xl border border-accent/30 bg-panel p-6 md:p-10">
-            <h2 className="text-3xl font-semibold">Let’s work out what your project needs.</h2>
-            <p className="mt-4 max-w-2xl leading-7 text-muted">Tell me what you have, what is blocking progress and your target timeline. We can agree on the right scope after an initial conversation. No credentials or secrets are needed in the first message.</p>
-            <a href={inquiryLink(offer)} className="cta-primary mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Request an assessment ↗</a>
-            <p className="mt-3 text-sm text-muted">Opens your email app. You can also email <a className="underline" href={`mailto:${contactEmail}`}>{contactEmail}</a> directly.</p>
+        </section>
+        <section id="checklist" className="section-tight checklist-section anchor-section">
+          <div className="wrap">
+            <div className="section-header"><div><p className="eyebrow">Free resource · No email required</p><h2 className="section-title">{offer.checklistTitle}</h2></div><p className="section-intro">Mark what you can confirm. If a few answers are uncertain, an audit is a useful place to start. Your selections stay on this page; nothing is sent or saved.</p></div>
+            <ol className="checklist">{offer.checklist.map((item, i) => <li key={item.title}><input type="checkbox" id={`check-${offer.slug}-${i}`} aria-describedby={`check-description-${i}`} /><label htmlFor={`check-${offer.slug}-${i}`}><span className="check-title">{item.title}</span><span id={`check-description-${i}`} className="check-description">{item.text}</span></label></li>)}</ol>
           </div>
-          <footer className="mt-8 flex flex-wrap justify-between gap-3 text-sm text-muted"><Link href="/">Ian Magtaas · Engineering portfolio</Link><Link href="/#contact">Recruiter enquiries</Link></footer>
-        </div>
-      </section>
-    </main>
+        </section>
+        <section id="assessment" className="dark-section anchor-section">
+          <div className="wrap contact-grid service-contact">
+            <div><p className="eyebrow">Start here</p><h2 className="section-title">Tell me about your project.</h2><p className="section-intro">Share what exists today, your biggest blocker and the outcome you need. We can agree on scope after an initial conversation.</p></div>
+            <div>
+              <a href={inquiryLink(offer)} className="button button-light">Request an assessment <ArrowIcon /></a>
+              <p className="contact-note">Opens your email app. No credentials or secrets needed. You can also email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
   );
 }
