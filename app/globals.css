@@ -141,3 +141,8 @@ a:hover { color: #7c96ff; }
     animation: none;
   }
 }
+
+a:focus-visible {
+  outline: 2px solid #7c96ff;
+  outline-offset: 4px;
+}
