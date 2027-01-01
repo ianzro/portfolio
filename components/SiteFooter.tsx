@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
 import { contactEmail } from '../app/services/content';
 
@@ -7,9 +8,9 @@ export function SiteFooter() {
       <div className="wrap footer-inner">
         <span>Ian Magtaas · Manila, Philippines</span>
         <div className="footer-links">
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <Link href="/profile">Professional profile</Link>
           <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
-          <a href={`mailto:${contactEmail}?subject=Recruiter%20enquiry`}>Recruiter enquiries</a>
+          <a href={`mailto:${contactEmail}`}>Email</a>
         </div>
       </div>
     </footer>

@@ -3,16 +3,9 @@ import { ServiceLanding } from '../../../components/ServiceLanding';
 import { modernization } from '../content';
 
 export const metadata: Metadata = {
-  title: 'Legacy Drupal, PHP & Web Platform Modernisation | Ian Magtaas',
-  description: 'Audit-first legacy web modernisation, CMS and PHP upgrades, integration migrations, hosting and DNS, with phased validation and handover.',
+  title: 'Fix & Upgrade Your Existing Software — Ian Magtaas',
+  description: 'Practical help for businesses with outdated, unreliable software. Review the system, plan the right changes and update it around everyday operations.',
   alternates: { canonical: '/services/legacy-modernization' },
-  openGraph: {
-    title: 'Modernise the web platform your business relies on',
-    description: 'Audit and phased migration support for legacy Drupal, PHP, CMS, hosting, integrations and DNS.',
-    url: '/services/legacy-modernization'
-  }
+  openGraph: { title: 'Update the system you rely on', description: 'Practical software review, repair and upgrades for businesses.', url: '/services/legacy-modernization' }
 };
-
-export default function ModernizationPage() {
-  return <ServiceLanding offer={modernization} />;
-}
+export default function ModernizationPage() { return <ServiceLanding offer={modernization} />; }

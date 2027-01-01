@@ -3,16 +3,9 @@ import { ServiceLanding } from '../../../components/ServiceLanding';
 import { rescue } from '../content';
 
 export const metadata: Metadata = {
-  title: 'AI App Rescue, Lovable & Supabase Launch Readiness | Ian Magtaas',
-  description: 'Engineering audits, fixes and production launch support for AI-built applications. React, Next.js, Lovable and Supabase.',
+  title: 'Finish Your App | App Rescue & Launch Support — Ian Magtaas',
+  description: 'Built an app but stuck before launch? Get practical help finding gaps, fixing issues and preparing your software for customers.',
   alternates: { canonical: '/services/ai-app-rescue' },
-  openGraph: {
-    title: 'Finish and launch the AI app you already built',
-    description: 'Audit-first AI app rescue and production launch readiness for Lovable, React, Next.js and Supabase.',
-    url: '/services/ai-app-rescue'
-  }
+  openGraph: { title: 'Finish the app you started', description: 'Practical app review, repairs and launch support.', url: '/services/ai-app-rescue' }
 };
-
-export default function RescuePage() {
-  return <ServiceLanding offer={rescue} />;
-}
+export default function RescuePage() { return <ServiceLanding offer={rescue} />; }

@@ -2,78 +2,64 @@ export const contactEmail = 'ianzro@live.com';
 
 export type Offer = {
   slug: string;
-  tag: string;
   title: string;
-  subtitle: string;
   description: string;
-  fit: string[];
-  deliverables: { title: string; text: string }[];
-  proof: { metric: string; text: string };
-  checklist: { title: string; text: string }[];
-  checklistTitle: string;
+  indexTag: string;
+  indexTitle: string;
+  indexDescription: string;
+  indexAction: string;
+  outcomes: string[];
+  proof: { before: string; after: string; text: string };
+  checklist: string[];
   subject: string;
   message: string;
 };
 
 export const rescue: Offer = {
   slug: 'ai-app-rescue',
-  tag: 'AI app rescue & launch readiness',
-  title: 'Finish and launch the app you already built.',
-  subtitle: 'Your prototype works. Let’s make it ready for real users.',
-  description: 'I audit and finish AI-built apps on Lovable, React, Next.js and Supabase. We identify the highest-risk gaps, then agree on a launch-ready scope without rebuilding what works.',
-  fit: [
-    'Your prototype works, but key user journeys are incomplete or inconsistent.',
-    'Auth, data permissions, integrations or deployment block launch.',
-    'You need a technical owner to plan fixes and hand over maintainable code.'
-  ],
-  deliverables: [
-    { title: 'Launch-readiness audit', text: 'A prioritised findings register covering architecture, core flows, integrations, auth and data permissions, dependencies, and deployment.' },
-    { title: 'Rescue and completion sprint', text: 'An agreed set of fixes and remaining features, with end-to-end checks on the journeys that matter most.' },
-    { title: 'Deployment and handover', text: 'A release checklist, environment and rollback notes, and documentation for your team to maintain the system.' }
-  ],
-  proof: { metric: '2–3 weeks → 2–3 days', text: 'Reduced delivery time for large engineering tasks with structured AI-assisted workflows, automated testing and contract validation.' },
-  checklistTitle: 'A quick launch-readiness checklist',
+  title: 'Finish the app you started.',
+  description: 'Built an app yourself or with AI, but stuck before launch? I help find what is missing and get it ready for customers.',
+  indexTag: 'Unfinished app',
+  indexTitle: 'My app isn’t ready yet.',
+  indexDescription: 'Make it reliable and ready for customers.',
+  indexAction: 'Finish my app',
+  outcomes: ['Fix the parts that fail or are incomplete', 'Check sign-in, payments and the steps customers rely on', 'Prepare for launch and show your team how to manage it'],
+  proof: { before: '2–3 weeks', after: '2–3 days', text: 'Delivery time for large software tasks in previous engineering work.' },
   checklist: [
-    { title: 'Core journeys', text: 'New and existing users can complete the main workflow, including errors and recovery.' },
-    { title: 'Auth and permissions', text: 'Users cannot see or change data outside their role; server-side rules are exercised.' },
-    { title: 'Integrations', text: 'API failures, timeouts and retries are handled; private keys stay on the server.' },
-    { title: 'Testing', text: 'Key journeys are covered by repeatable checks on desktop and mobile.' },
-    { title: 'Production configuration', text: 'Environment variables, migrations, logs and monitoring are documented.' },
-    { title: 'Release and recovery', text: 'The deployment process, backups and rollback plan are understood.' }
+    'Can new customers sign in and use the main features?',
+    'Can people only access the information they should?',
+    'Do payments and other connections work, including errors?',
+    'Does the app work on phones and computers?',
+    'Are backups, release steps and recovery documented?',
+    'Can your team maintain the app after launch?'
   ],
-  subject: 'AI app rescue — project enquiry',
-  message: 'Hi Ian,\n\nI have an AI-built application that needs an engineering audit or launch support.\n\nApp / demo link (if available):\nCurrent stack or builder:\nStage / live users (if any):\nWhat is blocking launch:\nTarget timeline:\nBudget range (optional):\n\nCould we discuss the next step?\n'
+  subject: 'App review — project enquiry',
+  message: 'Hi Ian,\n\nI have an app that needs help getting ready for customers.\n\nApp or link (if available):\nWhat is not working or missing:\nIs it live? Who uses it?\nWhat would success look like?\nTarget timeline:\nBudget range (optional):\n\nCould we talk about the next step?\n'
 };
 
 export const modernization: Offer = {
   slug: 'legacy-modernization',
-  tag: 'Legacy web modernisation',
-  title: 'Modernise the system your business relies on.',
-  subtitle: 'Keep the parts that work. Replace the parts that hold you back.',
-  description: 'I modernise Drupal, PHP and CMS platforms, integrations, hosting and DNS. We assess dependencies and risks, then agree on a phased migration that protects critical workflows.',
-  fit: [
-    'Your CMS or PHP application depends on outdated components or hosting.',
-    'Releases are slow, upgrades risky, or deployment depends on manual steps.',
-    'You need to migrate a component, web estate or hosting setup without disruption.'
-  ],
-  deliverables: [
-    { title: 'Modernisation assessment', text: 'Inventory of components and dependencies, upgrade blockers, operational risks and practical migration options.' },
-    { title: 'Phased migration plan', text: 'An agreed scope, target architecture, validation steps, milestones and rollback considerations.' },
-    { title: 'Implementation and handover', text: 'Component upgrades or migrations with regression checks, deployment notes and maintainable documentation.' }
-  ],
-  proof: { metric: '1 month → 1–2 days', text: 'Accelerated large brand and web changes across a 19-site estate by simplifying shared platform management.' },
-  checklistTitle: 'A quick migration-readiness checklist',
+  title: 'Update the system you rely on.',
+  description: 'If your existing software is slow, hard to change or outdated, I help you work out what to keep and what to upgrade.',
+  indexTag: 'Existing system',
+  indexTitle: 'My system is slowing us down.',
+  indexDescription: 'Make it easier to run and maintain.',
+  indexAction: 'Improve my system',
+  outcomes: ['Identify outdated or unreliable parts', 'Plan changes around day-to-day operations', 'Leave you with software that is easier to run and maintain'],
+  proof: { before: '1 month', after: '1–2 days', text: 'Time for major brand and web changes across 19 sites in previous engineering work.' },
   checklist: [
-    { title: 'Inventory', text: 'Identify dependencies, runtimes, hosting, domains and critical data flows.' },
-    { title: 'Risk and value', text: 'Distinguish unsupported or high-risk components from working systems worth keeping.' },
-    { title: 'Compatibility', text: 'Validate target versions, data mappings, integrations and deployment requirements.' },
-    { title: 'Regression baselines', text: 'Record critical journeys, accessibility, performance and operational checks.' },
-    { title: 'Cutover', text: 'Document sequencing, backups, DNS and recovery options.' },
-    { title: 'Ownership', text: 'Make sure the receiving team understands the updated system and runbooks.' }
+    'Which parts of the system cause the most trouble?',
+    'What absolutely needs to keep working during changes?',
+    'Do you know where the software and data live?',
+    'Can you safely back up and restore important data?',
+    'Is there a plan to test and reverse a failed change?',
+    'Can your team manage the updated system?'
   ],
-  subject: 'Legacy platform modernisation — project enquiry',
-  message: 'Hi Ian,\n\nI have an existing web system or component that needs modernising.\n\nCurrent platform and hosting:\nStage / live users (if any):\nWhat needs to change:\nBusiness-critical journeys / constraints:\nTarget timeline:\nBudget range (optional):\n\nCould we discuss the next step?\n'
+  subject: 'Existing software review — project enquiry',
+  message: 'Hi Ian,\n\nI have an existing system that needs an update or repair.\n\nSystem or link (if available):\nWhat is not working or needs to change:\nIs it live? Who uses it?\nWhat would success look like?\nTarget timeline:\nBudget range (optional):\n\nCould we talk about the next step?\n'
 };
+
+export const generalInquiry = `mailto:${contactEmail}?subject=${encodeURIComponent('Software project enquiry')}&body=${encodeURIComponent('Hi Ian,\n\nI would like help with a software project.\n\nWhat I have today (app or system):\nWhat is not working or missing:\nWhat would success look like?\nTarget timeline:\nBudget range (optional):\n\nCan we discuss the next step?\n')}`;
 
 export function inquiryLink(offer: Offer) {
   return `mailto:${contactEmail}?subject=${encodeURIComponent(offer.subject)}&body=${encodeURIComponent(offer.message)}`;
