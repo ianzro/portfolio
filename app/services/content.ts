@@ -42,7 +42,7 @@ export const rescue: Offer = {
     { title: 'Release and recovery', text: 'The deployment process, backups and rollback plan are understood.' }
   ],
   subject: 'AI app rescue — project enquiry',
-  message: 'Hi Ian,\n\nI have an AI-built application that needs an engineering audit or launch support.\n\nApp / demo link (if available):\nCurrent stack or builder:\nWhat is blocking launch:\nTarget timeline:\n\nCould we discuss the next step?\n'
+  message: 'Hi Ian,\n\nI have an AI-built application that needs an engineering audit or launch support.\n\nApp / demo link (if available):\nCurrent stack or builder:\nStage / live users (if any):\nWhat is blocking launch:\nTarget timeline:\nBudget range (optional):\n\nCould we discuss the next step?\n'
 };
 
 export const modernization: Offer = {
@@ -72,7 +72,7 @@ export const modernization: Offer = {
     { title: 'Ownership', text: 'Make sure the receiving team understands the updated system and runbooks.' }
   ],
   subject: 'Legacy platform modernisation — project enquiry',
-  message: 'Hi Ian,\n\nI have an existing web system or component that needs modernising.\n\nCurrent platform and hosting:\nWhat needs to change:\nBusiness-critical journeys / constraints:\nTarget timeline:\n\nCould we discuss the next step?\n'
+  message: 'Hi Ian,\n\nI have an existing web system or component that needs modernising.\n\nCurrent platform and hosting:\nStage / live users (if any):\nWhat needs to change:\nBusiness-critical journeys / constraints:\nTarget timeline:\nBudget range (optional):\n\nCould we discuss the next step?\n'
 };
 
 export function inquiryLink(offer: Offer) {

@@ -14,7 +14,7 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
           <p className="mt-5 max-w-2xl text-xl text-text md:text-2xl">{offer.subtitle}</p>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{offer.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={inquiryLink(offer)} className="cta-primary rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Discuss your project ↗</a>
+            <a href={inquiryLink(offer)} className="cta-primary rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Request an assessment ↗</a>
             <a href="#checklist" className="rounded-full border border-line px-6 py-3 text-sm text-text hover:border-accent/50">Free readiness checklist</a>
           </div>
           <p className="mt-3 text-xs text-muted">Opens a prefilled email so you can review and send it.</p>
@@ -52,6 +52,7 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
               </article>
             ))}
           </div>
+          <div className="mt-6 rounded-2xl border border-line bg-panel/70 p-5"><h3 className="font-semibold">Need ongoing engineering care?</h3><p className="mt-2 text-sm leading-6 text-muted">After handover, we can agree on a separate scope for maintenance, dependency updates, regression checks and small improvements. Availability and response expectations are agreed in advance, not a 24/7 support commitment.</p></div>
           <p className="mt-5 text-sm leading-6 text-muted">Findings and fixes depend on the agreed scope; a code and configuration review is not a formal security certification.</p>
         </div>
       </section>
@@ -73,7 +74,7 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
           <div className="rounded-3xl border border-accent/30 bg-panel p-6 md:p-10">
             <h2 className="text-3xl font-semibold">Let’s work out what your project needs.</h2>
             <p className="mt-4 max-w-2xl leading-7 text-muted">Tell me what you have, what is blocking progress and your target timeline. We can agree on the right scope after an initial conversation. No credentials or secrets are needed in the first message.</p>
-            <a href={inquiryLink(offer)} className="cta-primary mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Discuss your project ↗</a>
+            <a href={inquiryLink(offer)} className="cta-primary mt-6 inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-black">Request an assessment ↗</a>
             <p className="mt-3 text-sm text-muted">Opens your email app. You can also email <a className="underline" href={`mailto:${contactEmail}`}>{contactEmail}</a> directly.</p>
           </div>
           <footer className="mt-8 flex flex-wrap justify-between gap-3 text-sm text-muted"><Link href="/">Ian Magtaas · Engineering portfolio</Link><Link href="/#contact">Recruiter enquiries</Link></footer>
