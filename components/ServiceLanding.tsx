@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { contactEmail, inquiryLink, type Offer } from '../app/services/content';
 import { ArrowIcon } from './ArrowIcon';
-import { Metric } from './ConsultancyParts';
+import { ContactForm } from './ContactForm';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 
@@ -11,59 +12,54 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
       <SiteHeader assessmentHref={inquiryLink(offer)} />
       <main id="main-content">
         <section className="hero service-hero">
-          <div className="wrap">
-            <Link href="/#services" className="breadcrumb"><ArrowIcon diagonal={false} /> Services</Link>
-            <h1 className="service-title">{offer.title}</h1>
-            <p className="lead">{offer.description}</p>
-            <div className="hero-actions">
-              <a href={inquiryLink(offer)} className="button">Request a review <ArrowIcon /></a>
+          <div className="wrap hero-grid">
+            <div>
+              <Link href="/#work" className="breadcrumb"><ArrowIcon diagonal={false} /> Work</Link>
+              <h1 className="service-title">{offer.title}</h1>
+              <p className="lead">{offer.description}</p>
+              <div className="hero-actions">
+                <a href={inquiryLink(offer)} className="button">Email me about a review <ArrowIcon /></a>
+              </div>
             </div>
+            <figure className="hero-visual">
+              <Image src={offer.image.src} alt={offer.image.alt} width={offer.image.width} height={offer.image.height} priority sizes="(max-width: 900px) 100vw, 560px" />
+              <figcaption>Sample visual. Not a client system.</figcaption>
+            </figure>
           </div>
         </section>
 
-        <section className="wrap bento service-bento">
-          {offer.outcomes.map((item, i) => (
-            <article className="card outcome-card" key={item}>
-              <span>0{i + 1}</span>
-              <strong>{item}</strong>
-            </article>
-          ))}
-          <aside className="card proof-card service-proof">
-            <Metric proof={offer.proof} />
-            <p className="proof-label">{offer.proof.text}</p>
-            <Link className="quiet-link" href="/profile">Experience <ArrowIcon /></Link>
-          </aside>
-          {['Find the gaps', 'Agree the fix', 'Hand over'].map((text, i) => (
-            <article key={text} className="card process-card">
-              <span>0{i + 1}</span>
-              <strong>{text}</strong>
-            </article>
-          ))}
+        <section className="wrap section">
+          <p className="section-label">From earlier work</p>
+          <p className="section-copy">{offer.evidence}</p>
+          {offer.proofLine ? <p className="proof-line">{offer.proofLine}</p> : null}
         </section>
 
-        <section id="checklist" className="wrap checklist-section anchor-section">
-          <details className="card checklist-panel">
-            <summary><span>Readiness checklist</span><span className="expand-symbol" aria-hidden="true">+</span></summary>
-            <div className="checklist-body">
-              <p>Not sent or saved.</p>
-              <ul className="checklist">{offer.checklist.map((item, i) => (
-                <li key={item}>
-                  <input type="checkbox" id={`check-${offer.slug}-${i}`} />
-                  <label htmlFor={`check-${offer.slug}-${i}`}>{item}</label>
-                </li>
-              ))}</ul>
-            </div>
+        <section className="wrap section">
+          <h2>What you get</h2>
+          <ol className="plain-list">
+            {offer.outcomes.map((item) => <li key={item}>{item}</li>)}
+          </ol>
+        </section>
+
+        <section id="checklist" className="wrap section anchor-section">
+          <details className="checklist-panel">
+            <summary>Questions I would ask first</summary>
+            <p className="form-note">Your ticks stay on this page. They are not sent or saved.</p>
+            <ul className="checklist">{offer.checklist.map((item, i) => (
+              <li key={item}>
+                <input type="checkbox" id={`check-${offer.slug}-${i}`} />
+                <label htmlFor={`check-${offer.slug}-${i}`}>{item}</label>
+              </li>
+            ))}</ul>
           </details>
         </section>
 
-        <section id="assessment" className="wrap anchor-section">
-          <div className="card contact-card service-contact">
-            <div>
-              <h2>Tell me about it.</h2>
-              <p>Or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
-            </div>
-            <a className="button" href={inquiryLink(offer)}>Request a review <ArrowIcon /></a>
+        <section id="contact" className="wrap section contact-section anchor-section">
+          <div>
+            <h2>Send me the short version.</h2>
+            <p className="section-copy">Or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
           </div>
+          <ContactForm subject={offer.subject} />
         </section>
       </main>
       <SiteFooter />

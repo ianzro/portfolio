@@ -3,9 +3,9 @@ import { ServiceLanding } from '../../../components/ServiceLanding';
 import { modernization } from '../content';
 
 export const metadata: Metadata = {
-  title: 'Fix & Upgrade Your Existing Software — Ian Magtaas',
-  description: 'Practical help for businesses with outdated, unreliable software. Review the system, plan the right changes and update it around everyday operations.',
+  title: 'Modernise old systems | Ian Magtaas',
+  description: 'Your old system is slowing the business down. I move you onto something modern, step by step, without stopping day-to-day work.',
   alternates: { canonical: '/services/legacy-modernization' },
-  openGraph: { title: 'Update the system you rely on', description: 'Practical software review, repair and upgrades for businesses.', url: '/services/legacy-modernization' }
+  openGraph: { title: 'Modernise old systems', description: 'A written review of an old system that is slowing the business down.', url: '/services/legacy-modernization' }
 };
 export default function ModernizationPage() { return <ServiceLanding offer={modernization} />; }

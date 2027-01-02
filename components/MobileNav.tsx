@@ -73,10 +73,11 @@ export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
       </button>
       <div id={panelId} className="mobile-nav-panel" hidden={!open} ref={panelRef}>
         <nav aria-label="Mobile navigation">
-          <Link ref={firstLinkRef} href="/#services" onClick={() => close(true)}>Services</Link>
+          <Link ref={firstLinkRef} href="/#work" onClick={() => close(true)}>Work</Link>
+          <Link href="/#about" onClick={() => close(true)}>About</Link>
           <Link href="/profile" onClick={() => close(true)}>Experience</Link>
           <a className="button button-small mobile-nav-cta" href={assessmentHref} onClick={() => close(true)}>
-            Talk about your project <ArrowIcon />
+            Email me about a review <ArrowIcon />
           </a>
         </nav>
       </div>

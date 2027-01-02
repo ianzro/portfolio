@@ -7,24 +7,21 @@ const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ianzro.com'),
-  title: 'Ian Magtaas | App Rescue & Software Modernisation',
-  description: 'Audit-first software support. Finish an unfinished app or modernise the system you depend on.',
+  title: 'Ian Magtaas | Fix broken software and modernise old systems',
+  description: 'Your app, site, or system is broken, or an old system is slowing the business down. I review it first. You get a written report and a fix plan.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    title: 'Keep what works. Fix what doesn’t. | Ian Magtaas',
-    description: 'Finish an unfinished app or fix and upgrade your existing software.',
+    title: 'Your app, site, or system is broken, and nobody knows how to fix it.',
+    description: 'Whatever it is built on, I find the problem and fix it. I review it first.',
     url: '/',
     siteName: 'Ian Magtaas'
   }
 };
 
-const initialTheme = "(function(){var p=null;try{p=localStorage.getItem('ianzro-theme')}catch(e){};if(p!=='light'&&p!=='dark'){p=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=p})()";
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: initialTheme }} /></head>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>{children}</body>
     </html>
   );

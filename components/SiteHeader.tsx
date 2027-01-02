@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
 import { MobileNav } from './MobileNav';
-import { ThemeToggle } from './ThemeToggle';
 import { generalInquiry } from '../app/services/content';
 
 export function SiteHeader({ assessmentHref = generalInquiry }: { assessmentHref?: string }) {
@@ -13,11 +12,11 @@ export function SiteHeader({ assessmentHref = generalInquiry }: { assessmentHref
           <Link href="/" className="wordmark" aria-label="Ian Magtaas home">Ian Magtaas</Link>
           <div className="header-right">
             <nav aria-label="Main navigation" className="site-nav">
-              <Link href="/#services">Services</Link>
+              <Link href="/#work">Work</Link>
+              <Link href="/#about">About</Link>
               <Link href="/profile">Experience</Link>
             </nav>
-            <ThemeToggle />
-            <a className="button button-small header-cta" href={assessmentHref}>Talk about your project <ArrowIcon /></a>
+            <a className="button button-small header-cta" href={assessmentHref}>Email me about a review <ArrowIcon /></a>
             <MobileNav assessmentHref={assessmentHref} />
           </div>
         </div>
