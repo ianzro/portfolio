@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
+import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 import { generalInquiry } from '../app/services/content';
 
@@ -17,6 +18,7 @@ export function SiteHeader({ assessmentHref = generalInquiry }: { assessmentHref
             </nav>
             <ThemeToggle />
             <a className="button button-small header-cta" href={assessmentHref}>Talk about your project <ArrowIcon /></a>
+            <MobileNav assessmentHref={assessmentHref} />
           </div>
         </div>
       </header>
