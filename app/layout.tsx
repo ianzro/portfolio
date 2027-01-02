@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ianzro.com'),
   title: 'Ian Magtaas | App Rescue & Software Modernisation',
-  description: 'Practical software support for business owners. Finish the app you started, fix unreliable software or upgrade the system you depend on.',
+  description: 'Audit-first software support. Finish an unfinished app or modernise the system you depend on.',
   alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
@@ -19,7 +23,7 @@ const initialTheme = "(function(){var p=null;try{p=localStorage.getItem('ianzro-
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: initialTheme }} /></head>
       <body>{children}</body>
     </html>

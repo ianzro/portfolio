@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 };
 
 const work = [
-  ['AI-assisted engineering workflows', 'Reduced large-task delivery from around 2–3 weeks to 2–3 days through specifications, agent workflows and automated validation.'],
-  ['Enterprise web modernisation', 'Simplified brand management across 19 sites, reducing major changes from about one month to 1–2 days; migrated legacy-hosted components to a modern Drupal estate.'],
-  ['AI content automation', 'Architected a production content platform with retrieval, prompt orchestration and evaluation workflows.'],
-  ['Multi-brand web architecture', 'Designed shared domain and platform architecture to simplify international launches and SEO configuration.'],
-  ['Analytics standardisation', 'Established standardised analytics across 12 brands.'],
-  ['Affiliate platform and developer tooling', 'Built commission logic, visual regression tooling and automated delivery workflows.']
+  ['AI workflows', 'Large tasks from 2–3 weeks to 2–3 days, with specs, agents, and validation.'],
+  ['19-site modernisation', 'Major brand changes from 1 month to 1–2 days, plus a Drupal migration.'],
+  ['AI content platform', 'Production retrieval, prompt orchestration, and evaluation.'],
+  ['Multi-brand architecture', 'Shared domains for international launches and SEO.'],
+  ['Analytics', 'Standardised reporting across 12 brands.'],
+  ['Platform tooling', 'Commissions, visual regression, and delivery workflows.']
 ];
 
 const career = [
@@ -28,16 +28,43 @@ const career = [
   ['2015 — 2017', 'Software Developer', 'RareJob Philippines']
 ];
 
+const tech = ['Lovable', 'Supabase', 'React', 'Next.js', 'PHP', 'Drupal', 'WordPress', 'Go', 'Python', 'APIs', 'Docker', 'Kubernetes', 'AWS', 'Cloudflare', 'MCP'];
+
 export default function Profile() {
-  return <><SiteHeader /><main id="main-content" className="profile-section"><div className="wrap">
-    <Link href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</Link>
-    <h1>Ian Magtaas</h1>
-    <p className="profile-intro">Principal Web Developer and former engineering lead with more than 11 years in software engineering, enterprise platform architecture, applied AI, cloud delivery and technical leadership.</p>
-    <div className="hero-actions"><a className="button" href={`mailto:${contactEmail}?subject=Recruiter%20enquiry`}>Recruiter enquiry <ArrowIcon /></a><a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer" className="quiet-link">LinkedIn <ArrowIcon /></a></div>
-    <section className="profile-block"><div className="profile-grid">
-      <div><h2>Selected professional work</h2><ul className="profile-work-list">{work.map(([title,desc])=><li key={title}><h3>{title}</h3><p>{desc}</p></li>)}</ul></div>
-      <div><h2>Career history</h2><ol className="profile-timeline">{career.map(([period,role,company])=><li key={period}><strong>{role}</strong><p>{company} · {period}</p></li>)}</ol>
-      <h2 style={{marginTop:30}}>Technical experience</h2><p className="profile-tech">Lovable, Supabase, React, Next.js, PHP, Drupal, WordPress, Go, Python, APIs, Docker, Kubernetes, AWS, Cloudflare, DNS, MCP and AI-assisted engineering.</p></div>
-    </div></section>
-  </div></main><SiteFooter /></>;
+  return (
+    <>
+      <SiteHeader />
+      <main id="main-content" className="profile-section">
+        <div className="wrap">
+          <Link href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</Link>
+          <h1>Ian Magtaas</h1>
+          <p className="profile-intro">Principal Web Developer. 11+ years.</p>
+          <div className="hero-actions">
+            <a className="button" href={`mailto:${contactEmail}?subject=Recruiter%20enquiry`}>Recruiter enquiry <ArrowIcon /></a>
+            <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer" className="quiet-link">LinkedIn <ArrowIcon /></a>
+          </div>
+          <section className="bento profile-bento" aria-label="Selected work">
+            {work.map(([title, desc]) => (
+              <article className="card work-card" key={title}>
+                <h2>{title}</h2>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </section>
+          <section className="card career-card">
+            <h2>Career</h2>
+            <ol className="profile-timeline">
+              {career.map(([period, role, company]) => (
+                <li key={period}><strong>{role}</strong><p>{company} · {period}</p></li>
+              ))}
+            </ol>
+          </section>
+          <section className="tech-row" aria-label="Technical experience">
+            {tech.map((item) => <span key={item}>{item}</span>)}
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }
