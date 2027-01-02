@@ -64,26 +64,32 @@ export function ContactForm({ subject = 'Software help' }: { subject?: string })
       return;
     }
     if (!name || name.length > LIMITS.name) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'Add your name.' });
       return;
     }
     if (!email || email.length > LIMITS.email || !isValidEmail(email)) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'Add an email I can reply to.' });
       return;
     }
     if (company.length > LIMITS.company) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'That website or company name is a bit long.' });
       return;
     }
     if (stuck.length < LIMITS.messageMin) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'Say what is stuck, even in a sentence.' });
       return;
     }
     if (stuck.length > LIMITS.message) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'That is a bit long. Trim it and try again.' });
       return;
     }
     if (Date.now() - startedAt.current < MIN_SUBMIT_MS) {
+      track('form_submit_error', { reason: 'validation' });
       setStatus({ type: 'err', text: 'Give it a second, then try again.' });
       return;
     }
@@ -95,6 +101,7 @@ export function ContactForm({ subject = 'Software help' }: { subject?: string })
 
     const token = captchaToken || String(data.get('h-captcha-response') || '');
     if (showCaptcha && !token) {
+      track('form_submit_error', { reason: 'captcha' });
       setStatus({ type: 'err', text: 'Please tick the check below.' });
       return;
     }
@@ -127,11 +134,13 @@ export function ContactForm({ subject = 'Software help' }: { subject?: string })
         setStatus({ type: 'ok', text: "Got it. I'll reply by email." });
         track('generate_lead');
       } else {
+        track('form_submit_error', { reason: 'server' });
         setStatus({ type: 'err', text: 'Could not send. Try again, or email me instead.' });
         captchaRef.current?.resetCaptcha();
         setCaptchaToken('');
       }
     } catch {
+      track('form_submit_error', { reason: 'network' });
       setStatus({ type: 'err', text: 'Could not send. Try again, or email me instead.' });
     } finally {
       setSending(false);

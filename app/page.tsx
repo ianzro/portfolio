@@ -1,9 +1,9 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { ArrowIcon } from '../components/ArrowIcon';
 import { ContactForm } from '../components/ContactForm';
+import { SectionView } from '../components/SectionView';
 import { StickyCta } from '../components/StickyCta';
 import { TrackedCta } from '../components/TrackedCta';
 import { rescue, modernization } from './services/content';
@@ -26,7 +26,7 @@ export default function Page() {
     <>
       <SiteHeader />
       <main id="main-content">
-        <section className="hero">
+        <SectionView name="hero" className="hero">
           <div className="wrap hero-grid">
             <div className="hero-content">
               <h1>Your app, site, or system is broken, and nobody knows how to fix it.</h1>
@@ -56,9 +56,9 @@ export default function Page() {
               />
             </figure>
           </div>
-        </section>
+        </SectionView>
 
-        <section className="proof-band" aria-labelledby="proof-heading">
+        <SectionView name="proof" className="proof-band" aria-labelledby="proof-heading">
           <div className="wrap section">
             <h2 className="section-label" id="proof-heading">From earlier work</h2>
             <div className="proof-grid">
@@ -70,9 +70,9 @@ export default function Page() {
               ))}
             </div>
           </div>
-        </section>
+        </SectionView>
 
-        <section id="work" className="wrap section anchor-section" aria-labelledby="work-heading">
+        <SectionView name="offers" id="work" className="wrap section anchor-section" aria-labelledby="work-heading">
           <p className="section-label">Work</p>
           <h2 id="work-heading">Two jobs I get asked to do</h2>
           <div className="offer-grid">
@@ -84,7 +84,7 @@ export default function Page() {
                   <div className="offer-body">
                     <h3>{offer.indexTitle}</h3>
                     <p>{offer.indexDescription}</p>
-                    <Link className="quiet-link" href={`/services/${offer.slug}`}>Read the details <ArrowIcon /></Link>
+                    <TrackedCta className="quiet-link" href={`/services/${offer.slug}`} location={`offers_${offer.slug}`}>Read the details <ArrowIcon /></TrackedCta>
                   </div>
                 </article>
               );
@@ -103,7 +103,7 @@ export default function Page() {
             </article>
           </div>
           <p className="infra-line">I also keep sites safe and running.</p>
-        </section>
+        </SectionView>
 
         <section className="wrap section" aria-labelledby="steps-heading">
           <p className="section-label">First step</p>
@@ -121,13 +121,13 @@ export default function Page() {
           </ol>
         </section>
 
-        <section id="about" className="wrap section anchor-section" aria-labelledby="about-heading">
+        <SectionView name="about" id="about" className="wrap section anchor-section" aria-labelledby="about-heading">
           <div className="about-split">
             <div>
               <p className="section-label">About</p>
               <h2 id="about-heading">Hi, I'm Ian.</h2>
               <p className="section-copy">I've spent 12 years building and fixing the software that businesses run on. I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
-              <Link className="quiet-link" href="/profile">Fuller work history <ArrowIcon /></Link>
+              <TrackedCta className="quiet-link" href="/profile" location="about_profile">Fuller work history <ArrowIcon /></TrackedCta>
             </div>
             <Image
               className="about-photo"
@@ -138,16 +138,16 @@ export default function Page() {
               sizes="(max-width: 900px) 100vw, 420px"
             />
           </div>
-        </section>
+        </SectionView>
 
-        <section id="contact" className="wrap section contact-section anchor-section" aria-labelledby="contact-heading">
+        <SectionView name="contact" id="contact" className="wrap section contact-section anchor-section" aria-labelledby="contact-heading">
           <div>
             <p className="section-label">Contact</p>
             <h2 id="contact-heading">If the software is holding you up, email me.</h2>
             <p className="section-copy">Tell me what you have and what is stuck. I'll say if I can help.</p>
           </div>
           <ContactForm />
-        </section>
+        </SectionView>
       </main>
       <SiteFooter />
       <StickyCta href="#contact" />
