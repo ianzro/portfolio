@@ -2,24 +2,45 @@
 
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { useEffect, useState } from 'react';
-import { analyticsEnabled, GA_ID, initConsentDefaults } from '../lib/analytics';
+import {
+  analyticsEnabled,
+  applyConsent,
+  countryRequiresConsent,
+  detectCountry,
+  forceShowConsentBanner,
+  GA_ID,
+  initConsentDefaults
+} from '../lib/analytics';
 import { ConsentBanner } from './ConsentBanner';
 
 export function Analytics() {
   const [ready, setReady] = useState(false);
+  const [preview, setPreview] = useState(false);
+  const [askOnLoad, setAskOnLoad] = useState(false);
 
   useEffect(() => {
+    if (forceShowConsentBanner()) setPreview(true);
     if (!analyticsEnabled()) return;
-    initConsentDefaults();
-    setReady(true);
-  }, []);
 
-  if (!ready || !GA_ID) return null;
+    const stored = initConsentDefaults();
+    setReady(true);
+    if (stored) return;
+
+    let cancelled = false;
+    detectCountry().then((country) => {
+      if (cancelled) return;
+      if (countryRequiresConsent(country)) setAskOnLoad(true);
+      else applyConsent(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <>
-      <GoogleAnalytics gaId={GA_ID} />
-      <ConsentBanner />
+      {ready && GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
+      <ConsentBanner preview={preview} askOnLoad={askOnLoad} />
     </>
   );
 }
