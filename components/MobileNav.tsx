@@ -77,7 +77,7 @@ export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
           <Link href="/#about" onClick={() => close(true)}>About</Link>
           <Link href="/profile" onClick={() => close(true)}>Experience</Link>
           <a className="button button-small mobile-nav-cta" href={assessmentHref} onClick={() => close(true)}>
-            Email me about a review <ArrowIcon />
+            Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}
           </a>
         </nav>
       </div>

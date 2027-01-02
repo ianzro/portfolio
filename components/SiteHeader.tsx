@@ -1,9 +1,8 @@
 import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
 import { MobileNav } from './MobileNav';
-import { generalInquiry } from '../app/services/content';
 
-export function SiteHeader({ assessmentHref = generalInquiry }: { assessmentHref?: string }) {
+export function SiteHeader({ assessmentHref = '#contact' }: { assessmentHref?: string }) {
   return (
     <>
       <a href="#main-content" className="skip-link">Skip to content</a>
@@ -16,7 +15,7 @@ export function SiteHeader({ assessmentHref = generalInquiry }: { assessmentHref
               <Link href="/#about">About</Link>
               <Link href="/profile">Experience</Link>
             </nav>
-            <a className="button button-small header-cta" href={assessmentHref}>Email me about a review <ArrowIcon /></a>
+            <a className="button button-small header-cta" href={assessmentHref}>Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}</a>
             <MobileNav assessmentHref={assessmentHref} />
           </div>
         </div>

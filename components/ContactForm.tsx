@@ -3,7 +3,7 @@
 import { FormEvent, useState } from 'react';
 import { contactEmail } from '../app/services/content';
 
-export function ContactForm({ subject = 'Software review' }: { subject?: string }) {
+export function ContactForm({ subject = 'Software help' }: { subject?: string }) {
   const [note, setNote] = useState('');
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -18,7 +18,7 @@ export function ContactForm({ subject = 'Software review' }: { subject?: string 
       name ? `My name is ${name}.` : '',
       email ? `You can reply to ${email}.` : '',
       '',
-      stuck || 'I want a review of some software.',
+      stuck || 'I want help with some software.',
       ''
     ].filter((line, index, lines) => line !== '' || lines[index - 1] !== '').join('\n');
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -39,7 +39,7 @@ export function ContactForm({ subject = 'Software review' }: { subject?: string 
         What is stuck?
         <textarea name="stuck" rows={4} required placeholder="The app, the site, or the old system. A link helps." />
       </label>
-      <button className="button" type="submit">Email me about a review</button>
+      <button className="button" type="submit">Tell me what's stuck</button>
       <p className="form-note">{note || `Or write to ${contactEmail}.`}</p>
     </form>
   );
