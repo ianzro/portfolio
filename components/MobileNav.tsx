@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowIcon } from './ArrowIcon';
+import { track } from '../lib/analytics';
 
 export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
   const [open, setOpen] = useState(false);
@@ -76,7 +77,14 @@ export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
           <Link ref={firstLinkRef} href="/#work" onClick={() => close(true)}>Work</Link>
           <Link href="/#about" onClick={() => close(true)}>About</Link>
           <Link href="/profile" onClick={() => close(true)}>Experience</Link>
-          <a className="button button-small mobile-nav-cta" href={assessmentHref} onClick={() => close(true)}>
+          <a
+            className="button button-small mobile-nav-cta"
+            href={assessmentHref}
+            onClick={() => {
+              track('cta_click', { location: 'mobile_nav' });
+              close(true);
+            }}
+          >
             Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}
           </a>
         </nav>

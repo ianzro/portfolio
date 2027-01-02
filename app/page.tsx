@@ -5,6 +5,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { ArrowIcon } from '../components/ArrowIcon';
 import { ContactForm } from '../components/ContactForm';
 import { StickyCta } from '../components/StickyCta';
+import { TrackedCta } from '../components/TrackedCta';
 import { rescue, modernization } from './services/content';
 
 const steps = [
@@ -31,7 +32,7 @@ export default function Page() {
               <h1>Your app, site, or system is broken, and nobody knows how to fix it.</h1>
               <p className="lead">I find the problem and fix it. If an old system is slowing you down, I move you off it while the business keeps running.</p>
               <div className="hero-actions">
-                <a className="button" href="#contact">Tell me what's stuck</a>
+                <TrackedCta className="button" href="#contact" location="hero">Tell me what's stuck</TrackedCta>
                 <a className="quiet-link" href="#work">See what I take on</a>
               </div>
             </div>

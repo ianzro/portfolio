@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
 import { MobileNav } from './MobileNav';
+import { TrackedCta } from './TrackedCta';
 
 export function SiteHeader({ assessmentHref = '#contact' }: { assessmentHref?: string }) {
   return (
@@ -15,7 +16,9 @@ export function SiteHeader({ assessmentHref = '#contact' }: { assessmentHref?: s
               <Link href="/#about">About</Link>
               <Link href="/profile">Experience</Link>
             </nav>
-            <a className="button button-small header-cta" href={assessmentHref}>Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}</a>
+            <TrackedCta className="button button-small header-cta" href={assessmentHref} location="header">
+              Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}
+            </TrackedCta>
             <MobileNav assessmentHref={assessmentHref} />
           </div>
         </div>

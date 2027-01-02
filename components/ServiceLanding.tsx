@@ -1,11 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { contactEmail, type Offer } from '../app/services/content';
+import { type Offer } from '../app/services/content';
 import { ArrowIcon } from './ArrowIcon';
 import { ContactForm } from './ContactForm';
+import { MailLink } from './MailLink';
 import { SiteHeader } from './SiteHeader';
 import { SiteFooter } from './SiteFooter';
 import { StickyCta } from './StickyCta';
+import { TrackedCta } from './TrackedCta';
 
 export function ServiceLanding({ offer }: { offer: Offer }) {
   return (
@@ -19,7 +21,7 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
               <h1 className="service-title">{offer.title}</h1>
               <p className="lead">{offer.description}</p>
               <div className="hero-actions">
-                <a href="#contact" className="button">Tell me what's stuck</a>
+                <TrackedCta href="#contact" className="button" location="service_hero">Tell me what's stuck</TrackedCta>
               </div>
             </div>
             <figure className="hero-stage">
@@ -73,7 +75,7 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
         <section id="contact" className="wrap section contact-section anchor-section">
           <div>
             <h2>Send me the short version.</h2>
-            <p className="section-copy">Or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>
+            <p className="section-copy">Or <MailLink subject={offer.subject}>email me</MailLink>.</p>
           </div>
           <ContactForm subject={offer.subject} />
         </section>

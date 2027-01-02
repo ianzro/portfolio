@@ -4,7 +4,7 @@ import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { ArrowIcon } from '../../components/ArrowIcon';
 import { StickyCta } from '../../components/StickyCta';
-import { contactEmail } from '../services/content';
+import { TrackedCta } from '../../components/TrackedCta';
 
 export const metadata: Metadata = {
   title: 'Experience | Ian Magtaas',
@@ -73,14 +73,14 @@ const tech = [
 export default function Profile() {
   return (
     <>
-      <SiteHeader assessmentHref={`mailto:${contactEmail}?subject=${encodeURIComponent('Software help')}`} />
+      <SiteHeader assessmentHref="/#contact" />
       <main id="main-content" className="profile-section">
         <div className="wrap">
           <Link href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</Link>
           <h1>Ian Magtaas</h1>
           <p className="profile-intro">I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
           <div className="hero-actions">
-            <a className="button" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Software help')}`}>Tell me what's stuck <ArrowIcon /></a>
+            <TrackedCta className="button" href="/#contact" location="profile">Tell me what's stuck <ArrowIcon /></TrackedCta>
             <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer" className="quiet-link">LinkedIn <ArrowIcon /></a>
           </div>
           <section className="profile-work" aria-label="Selected work">
@@ -100,7 +100,7 @@ export default function Profile() {
         </div>
       </main>
       <SiteFooter />
-      <StickyCta href={`mailto:${contactEmail}?subject=${encodeURIComponent('Software help')}`} />
+      <StickyCta href="/#contact" />
     </>
   );
 }

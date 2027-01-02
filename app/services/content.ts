@@ -1,5 +1,3 @@
-export const contactEmail = 'ianzro@live.com';
-
 export type Offer = {
   slug: string;
   title: string;

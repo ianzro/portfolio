@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowIcon } from './ArrowIcon';
-import { contactEmail } from '../app/services/content';
+import { MailLink } from './MailLink';
 
 export function SiteFooter() {
   return (
@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="footer-links">
           <Link href="/profile">Experience</Link>
           <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <MailLink showAddress />
         </div>
       </div>
     </footer>
