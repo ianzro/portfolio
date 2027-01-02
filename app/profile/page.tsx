@@ -19,13 +19,56 @@ const work = [
   ['Old system, moved', 'Old parts of a live system moved onto a newer setup, on schedule.']
 ];
 
-const career = [
-  ['Sep 2026 to present', 'Principal web developer'],
-  ['2023 to Aug 2026', 'Team lead and senior developer'],
-  ['2019 to 2023', 'Architect'],
-  ['2017 to 2019', 'Software engineer'],
-  ['2015 to 2017', 'Software developer']
-];
+const tech = [
+  ['PHP', 3, true],
+  ['JavaScript', 2, false],
+  ['microservices', 1, false],
+  ['TypeScript', 3, false],
+  ['SQL', 2, false],
+  ['React', 3, true],
+  ['Twig', 1, false],
+  ['Next.js', 3, false],
+  ['Java', 2, false],
+  ['Go', 3, false],
+  ['Vue.js', 2, false],
+  ['Drupal', 3, false],
+  ['Nginx', 1, false],
+  ['Python', 3, false],
+  ['Laravel', 2, false],
+  ['WordPress', 3, false],
+  ['Gutenberg', 1, false],
+  ['AWS', 3, true],
+  ['REST APIs', 2, false],
+  ['Docker', 3, false],
+  ['Symfony', 2, false],
+  ['Kubernetes', 3, true],
+  ['system design', 1, false],
+  ['PostgreSQL', 2, false],
+  ['LLMs', 3, true],
+  ['Nuxt', 2, false],
+  ['RAG', 3, false],
+  ['Playwright', 2, false],
+  ['MCP', 1, false],
+  ['OpenAI APIs', 2, false],
+  ['GitLab CI/CD', 2, false],
+  ['MySQL', 2, false],
+  ['Cloudflare', 2, false],
+  ['Supabase', 1, false],
+  ['OpenShift', 1, false],
+  ['LangGraph', 1, false],
+  ['vector search', 1, false],
+  ['Argo CD', 1, false],
+  ['LangChain', 1, false],
+  ['Kustomize', 1, false],
+  ['LiteLLM', 1, false],
+  ['Skaffold', 1, false],
+  ['microfrontends', 1, false],
+  ['agent harnesses', 1, false],
+  ['Snowplow', 1, false],
+  ['Lovable', 1, false],
+  ['Yii', 1, false],
+  ['jQuery', 1, false]
+] as const;
 
 export default function Profile() {
   return (
@@ -35,7 +78,7 @@ export default function Profile() {
         <div className="wrap">
           <Link href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</Link>
           <h1>Ian Magtaas</h1>
-          <p className="profile-intro">I've spent 12 years building and fixing the software that businesses run on. I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
+          <p className="profile-intro">I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
           <div className="hero-actions">
             <a className="button" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Software help')}`}>Tell me what's stuck <ArrowIcon /></a>
             <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer" className="quiet-link">LinkedIn <ArrowIcon /></a>
@@ -48,14 +91,12 @@ export default function Profile() {
               </article>
             ))}
           </section>
-          <section className="career-card">
-            <h2>Career</h2>
-            <ol className="profile-timeline">
-              {career.map(([period, role]) => (
-                <li key={period}><strong>{role}</strong><p>{period}</p></li>
-              ))}
-            </ol>
-          </section>
+          <p className="tech-copy">I've spent 12 years across many kinds of technologies. The full details are in my CV.</p>
+          <div className="tech-map" aria-label="Technologies">
+            {tech.map(([name, weight, mark]) => (
+              <span key={name} className={`w${weight}${mark ? ' mark' : ''}`}>{name}</span>
+            ))}
+          </div>
         </div>
       </main>
       <SiteFooter />

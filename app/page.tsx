@@ -53,7 +53,6 @@ export default function Page() {
                 height={1100}
                 sizes="(max-width: 900px) 100vw, 320px"
               />
-              <figcaption>The shop is a stock photo, not a client. The report is a sample of the format I send.</figcaption>
             </figure>
           </div>
         </section>
@@ -131,11 +130,11 @@ export default function Page() {
             </div>
             <Image
               className="about-photo"
-              src="/images/photo-restaurant.webp"
-              alt="Empty restaurant dining room, tables set for service"
-              width={1600}
-              height={1067}
-              sizes="(max-width: 900px) 100vw, 480px"
+              src="/images/ian.png"
+              alt="Ian Magtaas"
+              width={1122}
+              height={1402}
+              sizes="(max-width: 900px) 100vw, 420px"
             />
           </div>
         </section>

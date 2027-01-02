@@ -32,7 +32,6 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
                 priority
                 sizes="(max-width: 900px) 100vw, 560px"
               />
-              <figcaption>Stock photo, not a client.</figcaption>
             </figure>
           </div>
         </section>
@@ -50,7 +49,6 @@ export function ServiceLanding({ offer }: { offer: Offer }) {
           <h2 id="sample-heading">A sample of the report I send</h2>
           <figure className="service-visual">
             <Image src={offer.image.src} alt={offer.image.alt} width={offer.image.width} height={offer.image.height} sizes="(max-width: 900px) 100vw, 720px" />
-            <figcaption>Sample visual. Not a client system.</figcaption>
           </figure>
         </section>
 
