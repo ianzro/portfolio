@@ -85,7 +85,7 @@ export default function Profile() {
           </div>
           <section className="profile-work" aria-label="Selected work">
             {work.map(([title, desc]) => (
-              <article key={title}>
+              <article className="proof-card" key={title}>
                 <h2>{title}</h2>
                 <p>{desc}</p>
               </article>
