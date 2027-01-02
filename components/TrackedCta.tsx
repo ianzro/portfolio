@@ -1,7 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { track } from '../lib/analytics';
+import { preserveSearch } from '../lib/urls';
 
 export function TrackedCta({
   href,
@@ -14,8 +15,14 @@ export function TrackedCta({
   className?: string;
   children: ReactNode;
 }) {
+  const [resolved, setResolved] = useState(href);
+
+  useEffect(() => {
+    setResolved(preserveSearch(href));
+  }, [href]);
+
   return (
-    <a className={className} href={href} onClick={() => track('cta_click', { location })}>
+    <a className={className} href={resolved} onClick={() => track('cta_click', { location })}>
       {children}
     </a>
   );

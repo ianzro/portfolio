@@ -1,9 +1,10 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
-import { ArrowIcon } from './ArrowIcon';
 import { track } from '../lib/analytics';
+import { preserveSearch } from '../lib/urls';
+import { AppLink } from './AppLink';
+import { ArrowIcon } from './ArrowIcon';
 
 export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
   const [open, setOpen] = useState(false);
@@ -74,15 +75,20 @@ export function MobileNav({ assessmentHref }: { assessmentHref: string }) {
       </button>
       <div id={panelId} className="mobile-nav-panel" hidden={!open} ref={panelRef}>
         <nav aria-label="Mobile navigation">
-          <Link ref={firstLinkRef} href="/#work" onClick={() => close(true)}>Work</Link>
-          <Link href="/#about" onClick={() => close(true)}>About</Link>
-          <Link href="/profile" onClick={() => close(true)}>Experience</Link>
+          <AppLink ref={firstLinkRef} href="/#work" onClick={() => close(true)}>Work</AppLink>
+          <AppLink href="/#about" onClick={() => close(true)}>About</AppLink>
+          <AppLink href="/profile" onClick={() => close(true)}>Experience</AppLink>
           <a
             className="button button-small mobile-nav-cta"
             href={assessmentHref}
-            onClick={() => {
-              track('cta_click', { location: 'mobile_nav' });
+            onClick={(event) => {
+              track('cta_click', { location: 'nav_mobile' });
+              const next = preserveSearch(assessmentHref);
               close(true);
+              if (next !== assessmentHref && !assessmentHref.startsWith('#')) {
+                event.preventDefault();
+                window.location.assign(next);
+              }
             }}
           >
             Email me{assessmentHref.startsWith('#') ? null : <> <ArrowIcon /></>}

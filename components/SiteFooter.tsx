@@ -1,7 +1,8 @@
-import Link from 'next/link';
+import { AppLink } from './AppLink';
 import { ArrowIcon } from './ArrowIcon';
 import { CookieSettingsLink } from './CookieSettingsLink';
 import { MailLink } from './MailLink';
+import { OutboundLink } from './OutboundLink';
 
 export function SiteFooter() {
   return (
@@ -9,8 +10,8 @@ export function SiteFooter() {
       <div className="wrap footer-inner">
         <span>Ian Magtaas, Manila</span>
         <div className="footer-links">
-          <Link href="/profile">Experience</Link>
-          <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon /></a>
+          <AppLink href="/profile">Experience</AppLink>
+          <OutboundLink href="https://www.linkedin.com/in/ianzro/">LinkedIn <ArrowIcon /></OutboundLink>
           <MailLink showAddress />
           <CookieSettingsLink />
         </div>

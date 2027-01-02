@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { ArrowIcon } from '../../components/ArrowIcon';
+import { AppLink } from '../../components/AppLink';
+import { OutboundLink } from '../../components/OutboundLink';
+import { SectionView } from '../../components/SectionView';
 import { StickyCta } from '../../components/StickyCta';
 import { TrackedCta } from '../../components/TrackedCta';
 
@@ -76,27 +78,31 @@ export default function Profile() {
       <SiteHeader assessmentHref="/#contact" />
       <main id="main-content" className="profile-section">
         <div className="wrap">
-          <Link href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</Link>
-          <h1>Ian Magtaas</h1>
-          <p className="profile-intro">I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
-          <div className="hero-actions">
-            <TrackedCta className="button" href="/#contact" location="profile">Tell me what's stuck <ArrowIcon /></TrackedCta>
-            <a href="https://www.linkedin.com/in/ianzro/" target="_blank" rel="noreferrer" className="quiet-link">LinkedIn <ArrowIcon /></a>
-          </div>
-          <section className="profile-work" aria-label="Selected work">
+          <AppLink href="/" className="breadcrumb"><ArrowIcon diagonal={false} /> Home</AppLink>
+          <SectionView name="profile_intro">
+            <h1>Ian Magtaas</h1>
+            <p className="profile-intro">I do the work myself. I've led teams of up to eight, and I work with owners directly. I'm in Manila.</p>
+            <div className="hero-actions">
+              <TrackedCta className="button" href="/#contact" location="profile">Tell me what's stuck <ArrowIcon /></TrackedCta>
+              <OutboundLink href="https://www.linkedin.com/in/ianzro/" className="quiet-link">LinkedIn <ArrowIcon /></OutboundLink>
+            </div>
+          </SectionView>
+          <SectionView name="profile_work" className="profile-work" aria-label="Selected work">
             {work.map(([title, desc]) => (
               <article className="proof-card" key={title}>
                 <h2>{title}</h2>
                 <p>{desc}</p>
               </article>
             ))}
-          </section>
-          <p className="tech-copy">I've spent 12 years across many kinds of technologies. The full details are in my CV.</p>
-          <div className="tech-map" aria-label="Technologies">
-            {tech.map(([name, weight, mark]) => (
-              <span key={name} className={`w${weight}${mark ? ' mark' : ''}`}>{name}</span>
-            ))}
-          </div>
+          </SectionView>
+          <SectionView name="profile_stack">
+            <p className="tech-copy">I've spent 12 years across many kinds of technologies. The full details are in my CV.</p>
+            <div className="tech-map" aria-label="Technologies">
+              {tech.map(([name, weight, mark]) => (
+                <span key={name} className={`w${weight}${mark ? ' mark' : ''}`}>{name}</span>
+              ))}
+            </div>
+          </SectionView>
         </div>
       </main>
       <SiteFooter />

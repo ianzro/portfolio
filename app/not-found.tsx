@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
+import { TrackedCta } from '../components/TrackedCta';
 
 export default function NotFound() {
   return (
@@ -11,7 +11,7 @@ export default function NotFound() {
           <h1>That page is not here.</h1>
           <p className="profile-intro">The link may be old. The home page has the work I take on.</p>
           <div className="hero-actions">
-            <Link className="button" href="/">Back to the home page</Link>
+            <TrackedCta className="button" href="/" location="not_found">Back to the home page</TrackedCta>
           </div>
         </div>
       </main>

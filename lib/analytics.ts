@@ -28,7 +28,7 @@ export function forceShowConsentBanner() {
   return local && new URLSearchParams(search).get('consent') === 'show';
 }
 
-export function track(name: string, params?: Record<string, string>) {
+export function track(name: string, params?: Record<string, string | number>) {
   if (!analyticsEnabled()) return;
   sendGAEvent('event', name, params ?? {});
 }

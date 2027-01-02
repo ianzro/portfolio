@@ -12,6 +12,7 @@ import {
   initConsentDefaults
 } from '../lib/analytics';
 import { ConsentBanner } from './ConsentBanner';
+import { ScrollDepth } from './ScrollDepth';
 
 export function Analytics() {
   const [ready, setReady] = useState(false);
@@ -41,6 +42,7 @@ export function Analytics() {
     <>
       {ready && GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       <ConsentBanner preview={preview} askOnLoad={askOnLoad} />
+      <ScrollDepth />
     </>
   );
 }
