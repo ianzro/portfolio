@@ -11,7 +11,7 @@ export const LIMITS = {
 } as const;
 
 export function web3formsKey() {
-  return (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '').trim();
+  return (process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'b1a9f6a6-4dd1-4180-ba1b-6dc1c5ef18b4').trim();
 }
 
 export function contactEmail() {

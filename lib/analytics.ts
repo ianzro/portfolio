@@ -2,7 +2,7 @@
 
 import { sendGAEvent } from '@next/third-parties/google';
 
-export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || '').trim();
+export const GA_ID = (process.env.NEXT_PUBLIC_GA_ID || 'G-N9QD4TJ3D2').trim();
 export const CONSENT_KEY = 'ianzro-analytics';
 
 export function isAnalyticsHost(hostname = typeof window === 'undefined' ? '' : window.location.hostname) {
